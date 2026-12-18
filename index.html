@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrKaad — صانع محتوى</title>
+<meta name="description" content="DrKaad — صانع محتوى كروي وفيديوهات شرح متحركة">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:#0a0a0b;color:#fff;overflow-x:hidden;transition:background .4s,color .4s}
+body.light{background:#f2f3f5;color:#111}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.bg{position:absolute;inset:-4%;background:url(hero.webp) center/cover;animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,#070605 0%,rgba(7,6,5,.92) 26%,rgba(7,6,5,.45) 48%,rgba(0,0,0,.05) 68%,rgba(0,0,0,.25));transition:opacity .4s}
+.sheen{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.14) 50%,rgba(242,200,148,.10) 54%,transparent 62%);animation:sheen 11s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sheen{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.fog{position:absolute;left:-20%;right:-20%;bottom:-6%;height:46%;background:radial-gradient(ellipse at 30% 80%,rgba(242,200,148,.34),transparent 60%),radial-gradient(ellipse at 72% 90%,rgba(20,14,8,.85),transparent 65%);filter:blur(28px);animation:fogmove 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fogmove{from{transform:translateX(-4%) translateY(2%)}to{transform:translateX(4%) translateY(-2%)}}
+body.light .shade{opacity:.55}
+.glass{background:linear-gradient(135deg,rgba(217,160,91,.34),rgba(242,200,148,.18));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 34px rgba(0,0,0,.28)}
+nav{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,44px);gap:12px}
+.pill{border-radius:999px;padding:13px 22px;font-weight:800;color:inherit;text-decoration:none}
+button.pill{cursor:pointer;font:inherit}
+.controls{display:flex;gap:4px;padding:6px}
+.controls button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer}
+.controls button:hover{background:rgba(255,255,255,.25)}
+.menuwrap{position:relative}
+#menuBtn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;transition:.3s}
+#menuBtn.open{background:#f2c894;color:#111}
+.menu{position:absolute;top:66px;inset-inline-start:0;width:250px;border-radius:34px;padding:10px;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:.28s cubic-bezier(.2,.9,.3,1.2)}
+.menu.show{opacity:1;transform:none;pointer-events:auto}
+.menu a{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:24px;color:inherit;text-decoration:none;font-weight:700}
+.menu a:hover,.menu a.active{background:rgba(255,255,255,.32)}
+.hero-content{position:relative;z-index:4;margin-top:auto;padding:0 clamp(20px,5vw,64px) 34px;animation:rise 1s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.socials{display:flex;gap:12px;margin-bottom:20px}
+.socials a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:800;background:linear-gradient(135deg,rgba(217,160,91,.38),rgba(242,200,148,.18));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.35);transition:.25s}
+.socials a:hover{transform:translateY(-4px) scale(1.06);background:rgba(217,160,91,.55)}
+h1{font-size:clamp(52px,10vw,112px);line-height:1.05;font-weight:800;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.role{font-size:clamp(17px,2.6vw,24px);color:#e8e2d8;margin:12px 0 24px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.cta{display:inline-flex;gap:10px;align-items:center;border-radius:999px;padding:15px 30px;color:#fff;text-decoration:none;font-weight:800;background:linear-gradient(135deg,rgba(217,160,91,.38),rgba(242,200,148,.18));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.4);transition:.25s}
+.cta:hover{transform:scale(1.05);background:rgba(217,160,91,.6)}
+footer{position:relative;z-index:4;text-align:center;padding:14px;font-size:13px;color:rgba(255,255,255,.75)}
+section{padding:90px clamp(20px,6vw,80px);max-width:1100px;margin:auto}
+h2{font-size:clamp(40px,7vw,64px);font-weight:800;margin-bottom:56px}
+.project{display:flex;gap:26px;align-items:center;padding:28px;margin-bottom:20px;border-radius:34px;background:linear-gradient(135deg,rgba(217,160,91,.20),rgba(242,200,148,.08));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(217,160,91,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.icon{width:78px;height:78px;flex:none;border-radius:24px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#d9a05b,#8a5a24);color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.project h3{font-size:25px;margin-bottom:6px}.project p{opacity:.68;line-height:1.8}
+.project .go{margin-inline-start:auto;flex:none}
+dialog{border:0;border-radius:30px;padding:34px;max-width:min(480px,88vw);margin:auto;color:inherit;background:linear-gradient(145deg,rgba(217,160,91,.4),rgba(60,40,20,.55));backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.4);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+dialog h3{font-size:30px;margin-bottom:16px}dialog p{line-height:2;opacity:.9}
+dialog .x{position:absolute;top:16px;inset-inline-end:16px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;font-size:18px;background:rgba(255,255,255,.3);color:inherit}
+dialog a{color:inherit;font-weight:800}
+@media(max-width:640px){.project{flex-wrap:wrap}.project .go{margin:0}.bg{background-image:url(hero-mobile.webp);background-position:center}}
+.pill,.cta,.socials a,#menuBtn,.menu a{transition:transform .45s cubic-bezier(.2,1.6,.3,1),background .25s}
+.pill:active,.cta:active,.socials a:active,#menuBtn:active,.menu a:active{transform:scale(.90,1.08);transition:transform .12s ease-out}
+</style></head>
+<body>
+<header class="hero" id="home">
+<div class="bg"></div><div class="shade"></div><div class="fog"></div><div class="sheen"></div>
+<nav>
+<a class="pill glass" href="#home" data-ar="DrKaad" data-en="DrKaad">DrKaad</a>
+<div class="menuwrap">
+<button id="menuBtn" class="glass" aria-label="القائمة">☰</button>
+<div class="menu glass" id="menu">
+<a href="#home" class="active">⌂ <span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+<a href="#works">▦ <span data-ar="مشاريعي" data-en="My Projects">مشاريعي</span></a>
+<a href="#" data-dialog="about">◎ <span data-ar="حول" data-en="About">حول</span></a>
+<a href="#" data-dialog="contact">✉ <span data-ar="التواصل معي" data-en="Contact">التواصل معي</span></a>
+</div></div>
+<div class="pill glass controls"><button id="langBtn">EN</button><button id="themeBtn" aria-label="المظهر">☀</button></div>
+</nav>
+<div class="hero-content">
+<div class="socials">
+<a href="https://www.instagram.com/drka1d" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+<a href="https://www.youtube.com/@drkaad" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+<a href="https://t.me/DrKaad" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+</div>
+<h1 data-ar="DrKaad" data-en="DrKaad">DrKaad</h1>
+<p class="role" data-ar="صانع محتوى كروي · فيديوهات شرح متحركة" data-en="Football Content Creator · Animated Explainers">صانع محتوى كروي · فيديوهات شرح متحركة</p>
+<a class="cta" href="#works"><span data-ar="مشاريعي" data-en="My Projects">مشاريعي</span> ←</a>
+</div>
+<footer>© 2026 DrKaad</footer>
+</header>
+<section id="works">
+<h2 data-ar="مشاريعي" data-en="My Projects">مشاريعي</h2>
+<div class="project"><div class="icon">⚽</div><div><h3 data-ar="محتوى كروي عربي" data-en="Arabic Football Content">محتوى كروي عربي</h3><p data-ar="ريلز وتحليلات كرة قدم بالعربي لجمهور عربي، بأسلوب عراقي قريب من الناس." data-en="Arabic football reels and analysis for an Arab audience, in a close Iraqi style.">ريلز وتحليلات كرة قدم بالعربي لجمهور عربي، بأسلوب عراقي قريب من الناس.</p></div><a class="pill glass go" href="https://www.instagram.com/drka1d" target="_blank" rel="noopener">Instagram</a></div>
+<div class="project"><div class="icon">🎬</div><div><h3>DR KAD</h3><p data-ar="فيديوهات شرح متحركة تجاوب على سؤال: شنو يحس الإنسان؟ بالإنجليزية مع صوت عربي." data-en="Animated explainer videos answering: what does it feel like? In English with Arabic audio.">فيديوهات شرح متحركة تجاوب على سؤال: شنو يحس الإنسان؟ بالإنجليزية مع صوت عربي.</p></div><a class="pill glass go" href="https://www.youtube.com/@drkaad" target="_blank" rel="noopener">YouTube</a></div>
+<div class="project"><div class="icon">🐦‍⬛</div><div><h3 data-ar="ظل الغراب وفجر الموصل" data-en="Shadow of the Raven">ظل الغراب وفجر الموصل</h3><p data-ar="عمل بصري عراقي عن الغراب وأزقة الموصل القديمة، من الليل إلى الفجر." data-en="An Iraqi visual piece about a raven and old Mosul alleys, from night to dawn.">عمل بصري عراقي عن الغراب وأزقة الموصل القديمة، من الليل إلى الفجر.</p></div></div>
+</section>
+<section id="apps">
+<h2 data-ar="تطبيقاتي" data-en="My Apps">تطبيقاتي</h2>
+<div class="project"><div class="icon">📍</div><div><h3 data-ar="قياس المسافة والسرعة" data-en="Distance & Speed">قياس المسافة والسرعة</h3><p data-ar="تطبيق أندرويد يقيس المسافة والسرعة بالمشي أو السيارة." data-en="Android app measuring distance and speed, walking or driving.">تطبيق أندرويد يقيس المسافة والسرعة بالمشي أو السيارة.</p></div><a class="pill glass go" href="#" data-ar="قريباً" data-en="Coming soon">قريباً</a></div>
+</section>
+<dialog id="about"><button class="x">×</button><h3 data-ar="حول" data-en="About">حول</h3><p data-ar="أنا خالد، صانع محتوى عربي. أصنع محتوى كروي وفيديوهات شرح متحركة وأعمال بصرية تحمل روح العراق." data-en="I am Khaled, an Arab content creator making football content, animated explainers, and visual work carrying the spirit of Iraq.">أنا خالد، صانع محتوى عربي. أصنع محتوى كروي وفيديوهات شرح متحركة وأعمال بصرية تحمل روح العراق.</p></dialog>
+<dialog id="contact"><button class="x">×</button><h3 data-ar="التواصل معي" data-en="Contact">التواصل معي</h3><p>Instagram: <a href="https://www.instagram.com/drka1d" target="_blank" rel="noopener">@drka1d</a><br>YouTube: <a href="https://www.youtube.com/@drkaad" target="_blank" rel="noopener">DR KAD</a><br>Telegram: <a href="https://t.me/DrKaad" target="_blank" rel="noopener">@DrKaad</a></p></dialog>
+<script>
+const menu=document.getElementById('menu'),mb=document.getElementById('menuBtn');
+mb.onclick=e=>{e.stopPropagation();menu.classList.toggle('show');mb.classList.toggle('open');mb.textContent=menu.classList.contains('show')?'×':'☰'};
+document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('show');mb.classList.remove('open');mb.textContent='☰'}});
+document.querySelectorAll('[data-dialog]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.dialog).showModal()});
+document.querySelectorAll('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let lang=localStorage.getItem('lang')||'ar';
+function setLang(l){lang=l;localStorage.setItem('lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[l]);document.getElementById('langBtn').textContent=l==='ar'?'EN':'ع';document.title=l==='ar'?'DrKaad — صانع محتوى':'DrKaad — Content Creator'}
+document.getElementById('langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');setLang(lang);
+let theme=localStorage.getItem('theme')||'dark';
+function setTheme(t){theme=t;localStorage.setItem('theme',t);document.body.classList.toggle('light',t==='light');document.getElementById('themeBtn').textContent=t==='light'?'☾':'☀'}
+document.getElementById('themeBtn').onclick=()=>setTheme(theme==='dark'?'light':'dark');setTheme(theme);
+addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*8;document.querySelector('.bg').style.translate=`${-x}px ${-y}px`});
+</script>
+</body></html>
